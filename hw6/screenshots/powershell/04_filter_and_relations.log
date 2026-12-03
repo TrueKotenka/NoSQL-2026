@@ -1,0 +1,13 @@
+PowerShell 5.1.26100.9818
+
+PS hw6> $api = 'http://127.0.0.1:8086'
+PS hw6> $status = '\nHTTP %{http_code}\n'
+
+PS hw6> curl.exe -sS -w $status "$api/tools?category=woodworking&limit=2"
+{"items":[{"category":"woodworking","loan_days":7,"name":"Cordless Drill","id":101},{"category":"woodworking","loan_days":7,"name":"Jigsaw","id":102}]}
+HTTP 200
+
+PS hw6> curl.exe -sS -w $status "$api/members/1/loans?limit=2"
+{"items":[{"id":1001,"tool_id":101,"tool":{"category":"woodworking","loan_days":7,"name":"Cordless Drill","id":101},"member_id":1,"days":3},{"id":1002,"tool_id":102,"tool":{"category":"woodworking","loan_days":7,"name":"Jigsaw","id":102},"member_id":1,"days":5}]}
+HTTP 200
+

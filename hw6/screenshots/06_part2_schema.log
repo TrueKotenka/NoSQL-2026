@@ -1,0 +1,19 @@
+$ docker compose --ansi never ps part2
+NAME                IMAGE                        COMMAND                  SERVICE   CREATED             STATUS                    PORTS
+nosql-hw6-part2-1   tarantool/tarantool:2.11.5   "docker-entrypoint.s…"   part2     About an hour ago   Up 57 minutes (healthy)   3301/tcp, 127.0.0.1:8086->8080/tcp
+
+> GET http://127.0.0.1:8086/schema
+< HTTP 200 Ok
+< JSON metadata:
+members engine=memtx count=8
+  format (id unsigned, name string)
+  index primary unique=True (id unsigned)
+tools engine=memtx count=10
+  format (id unsigned, name string, category string, loan_days unsigned)
+  index primary unique=True (id unsigned)
+  index by_category unique=True (category string, id unsigned)
+loans engine=vinyl count=6
+  format (id unsigned, member_id unsigned, tool_id unsigned, days unsigned)
+  index primary unique=True (id unsigned)
+  index by_member unique=True (member_id unsigned, id unsigned)
+  index by_tool unique=True (tool_id unsigned, id unsigned)

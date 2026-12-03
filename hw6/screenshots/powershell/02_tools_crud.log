@@ -1,0 +1,25 @@
+PowerShell 5.1.26100.9818
+
+PS hw6> $api = 'http://127.0.0.1:8086'
+PS hw6> $status = '\nHTTP %{http_code}\n'
+
+PS hw6> '{"id":69002,"name":"Drill","category":"woodworking","loan_days":7}' | curl.exe -sS -w $status -H 'Content-Type: application/json' --data-binary '@-' "$api/tools"
+{"category":"woodworking","loan_days":7,"name":"Drill","id":69002}
+HTTP 201
+
+PS hw6> curl.exe -sS -w $status "$api/tools/69002"
+{"category":"woodworking","loan_days":7,"name":"Drill","id":69002}
+HTTP 200
+
+PS hw6> '{"name":"Bench drill","category":"woodworking","loan_days":5}' | curl.exe -sS -w $status -X PUT -H 'Content-Type: application/json' --data-binary '@-' "$api/tools/69002"
+{"category":"woodworking","loan_days":5,"name":"Bench drill","id":69002}
+HTTP 200
+
+PS hw6> curl.exe -sS -w $status -X DELETE "$api/tools/69002"
+
+HTTP 204
+
+PS hw6> curl.exe -sS -w $status "$api/tools/69002"
+{"error":"tool not found"}
+HTTP 404
+

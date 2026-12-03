@@ -1,0 +1,24 @@
+> POST http://127.0.0.1:8086/members
+> {"id": 1482313986, "name": "Demo member"}
+< HTTP 201 Created
+< {"name":"Demo member","id":1482313986}
+
+> GET http://127.0.0.1:8086/members/1482313986
+< HTTP 200 Ok
+< {"name":"Demo member","id":1482313986}
+
+> PUT http://127.0.0.1:8086/members/1482313986
+> {"name": "Updated member"}
+< HTTP 200 Ok
+< {"name":"Updated member","id":1482313986}
+
+> GET http://127.0.0.1:8086/members/1482313986
+< HTTP 200 Ok
+< {"name":"Updated member","id":1482313986}
+
+> DELETE http://127.0.0.1:8086/members/1482313986
+< HTTP 204 No content
+
+> GET http://127.0.0.1:8086/members/1482313986
+< HTTP 404 Not found
+< {"error":"member not found"}

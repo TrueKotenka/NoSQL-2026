@@ -1,0 +1,7 @@
+$ docker compose --ansi never exec -T part1 tarantool /opt/lab/part1/client.lua demo
+VALIDATION create_tool_checked (loan_days=7) => [1796304050590000,"Demo jigsaw","woodworking",7]
+VALIDATION create_tool_checked {"category":"woodworking","loan_days":7,"id":1796304050590001} => Illegal parameters, name is required
+VALIDATION tools.index.primary:get for rejected id => null
+VALIDATION create_tool_checked {"category":"woodworking","loan_days":15,"name":"Demo jigsaw","id":1796304050590001} => Illegal parameters, loan_days must be an integer from 1 to 14
+VALIDATION tools.index.primary:get for rejected id => null
+VALIDATION existing tool unchanged => [1796304050590000,"Demo jigsaw","woodworking",7]

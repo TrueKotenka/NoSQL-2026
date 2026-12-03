@@ -1,0 +1,25 @@
+PowerShell 5.1.26100.9818
+
+PS hw6> $api = 'http://127.0.0.1:8086'
+PS hw6> $status = '\nHTTP %{http_code}\n'
+
+PS hw6> '{"id":69001,"name":"Alex"}' | curl.exe -sS -w $status -H 'Content-Type: application/json' --data-binary '@-' "$api/members"
+{"name":"Alex","id":69001}
+HTTP 201
+
+PS hw6> curl.exe -sS -w $status "$api/members/69001"
+{"name":"Alex","id":69001}
+HTTP 200
+
+PS hw6> '{"name":"Alex Morgan"}' | curl.exe -sS -w $status -X PUT -H 'Content-Type: application/json' --data-binary '@-' "$api/members/69001"
+{"name":"Alex Morgan","id":69001}
+HTTP 200
+
+PS hw6> curl.exe -sS -w $status -X DELETE "$api/members/69001"
+
+HTTP 204
+
+PS hw6> curl.exe -sS -w $status "$api/members/69001"
+{"error":"member not found"}
+HTTP 404
+

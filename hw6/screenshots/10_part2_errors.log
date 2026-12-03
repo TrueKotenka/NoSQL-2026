@@ -1,0 +1,35 @@
+> POST http://127.0.0.1:8086/members
+> {"id": 1122657217}
+< HTTP 400 Bad request
+< {"error":"name is required and must fit in 100 bytes"}
+
+> POST http://127.0.0.1:8086/members
+> {"id": 1, "name": "Duplicate"}
+< HTTP 409 Conflict
+< {"error":"id already exists"}
+
+> GET http://127.0.0.1:8086/members/1122657217
+< HTTP 404 Not found
+< {"error":"member not found"}
+
+> POST http://127.0.0.1:8086/loans
+> {"id": 1122657217, "member_id": 1122657217, "tool_id": 101, "days": 8}
+< HTTP 404 Not found
+< {"error":"member not found"}
+
+> POST http://127.0.0.1:8086/loans
+> {"id": 1122657217, "member_id": 1, "tool_id": 101, "days": 8}
+< HTTP 400 Bad request
+< {"error":"days exceeds tool loan_days"}
+
+> GET http://127.0.0.1:8086/loans/1122657217
+< HTTP 404 Not found
+< {"error":"loan not found"}
+
+> DELETE http://127.0.0.1:8086/members/1
+< HTTP 409 Conflict
+< {"error":"record has linked loans"}
+
+> GET http://127.0.0.1:8086/members/1
+< HTTP 200 Ok
+< {"name":"Ava Brooks","id":1}

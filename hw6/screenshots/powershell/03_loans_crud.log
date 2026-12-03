@@ -1,0 +1,25 @@
+PowerShell 5.1.26100.9818
+
+PS hw6> $api = 'http://127.0.0.1:8086'
+PS hw6> $status = '\nHTTP %{http_code}\n'
+
+PS hw6> '{"id":69003,"member_id":1,"tool_id":101,"days":3}' | curl.exe -sS -w $status -H 'Content-Type: application/json' --data-binary '@-' "$api/loans"
+{"tool_id":101,"days":3,"member_id":1,"id":69003}
+HTTP 201
+
+PS hw6> curl.exe -sS -w $status "$api/loans/69003"
+{"tool_id":101,"days":3,"member_id":1,"id":69003}
+HTTP 200
+
+PS hw6> '{"member_id":1,"tool_id":102,"days":4}' | curl.exe -sS -w $status -X PUT -H 'Content-Type: application/json' --data-binary '@-' "$api/loans/69003"
+{"tool_id":102,"days":4,"member_id":1,"id":69003}
+HTTP 200
+
+PS hw6> curl.exe -sS -w $status -X DELETE "$api/loans/69003"
+
+HTTP 204
+
+PS hw6> curl.exe -sS -w $status "$api/loans/69003"
+{"error":"loan not found"}
+HTTP 404
+

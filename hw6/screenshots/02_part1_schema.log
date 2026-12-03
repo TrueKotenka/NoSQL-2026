@@ -1,0 +1,5 @@
+$ docker compose --ansi never exec -T part1 tarantool /opt/lab/part1/client.lua demo
+SCHEMA members engine=memtx format=[id unsigned, name string]
+SCHEMA members.primary TREE unique (id unsigned)
+SCHEMA tools engine=memtx format=[id unsigned, name string, category string, loan_days unsigned]
+SCHEMA tools.primary TREE unique (id unsigned)

@@ -1,0 +1,7 @@
+> GET http://127.0.0.1:8086/tools?category=woodworking&limit=2
+< HTTP 200 Ok
+< {"items":[{"category":"woodworking","loan_days":7,"name":"Cordless Drill","id":101},{"category":"woodworking","loan_days":7,"name":"Jigsaw","id":102}]}
+
+> GET http://127.0.0.1:8086/members/1/loans?limit=2
+< HTTP 200 Ok
+< {"items":[{"id":1001,"tool_id":101,"tool":{"category":"woodworking","loan_days":7,"name":"Cordless Drill","id":101},"member_id":1,"days":3},{"id":1002,"tool_id":102,"tool":{"category":"woodworking","loan_days":7,"name":"Jigsaw","id":102},"member_id":1,"days":5}]}

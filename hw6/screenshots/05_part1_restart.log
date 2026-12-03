@@ -1,0 +1,13 @@
+$ docker compose --ansi never exec -T part1 tarantool /opt/lab/part1/client.lua state
+STATE members [[1,"Ava Brooks"],[2,"Ben Ortiz"],[3,"Chloe Park"],[4,"Dan Silva"],[5,"Emma Reed"]]
+STATE tools [[101,"Cordless Drill","woodworking",7],[102,"Jigsaw","woodworking",7],[103,"Digital Multimeter","electronics",5],[104,"Hex Key Set","hand-tools",14],[105,"Orbital Sander","woodworking",5]]
+
+$ docker compose --ansi never restart part1
+Container nosql-hw6-part1-1  Restarting
+ Container nosql-hw6-part1-1  Started
+
+$ docker compose --ansi never exec -T part1 tarantool /opt/lab/part1/client.lua state
+STATE members [[1,"Ava Brooks"],[2,"Ben Ortiz"],[3,"Chloe Park"],[4,"Dan Silva"],[5,"Emma Reed"]]
+STATE tools [[101,"Cordless Drill","woodworking",7],[102,"Jigsaw","woodworking",7],[103,"Digital Multimeter","electronics",5],[104,"Hex Key Set","hand-tools",14],[105,"Orbital Sander","woodworking",5]]
+
+Verified: saved members and tools are identical after restart.

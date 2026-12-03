@@ -1,0 +1,24 @@
+> POST http://127.0.0.1:8086/loans
+> {"id": 1885664194, "member_id": 1, "tool_id": 101, "days": 3}
+< HTTP 201 Created
+< {"tool_id":101,"days":3,"member_id":1,"id":1885664194}
+
+> GET http://127.0.0.1:8086/loans/1885664194
+< HTTP 200 Ok
+< {"tool_id":101,"days":3,"member_id":1,"id":1885664194}
+
+> PUT http://127.0.0.1:8086/loans/1885664194
+> {"member_id": 1, "tool_id": 102, "days": 4}
+< HTTP 200 Ok
+< {"tool_id":102,"days":4,"member_id":1,"id":1885664194}
+
+> GET http://127.0.0.1:8086/loans/1885664194
+< HTTP 200 Ok
+< {"tool_id":102,"days":4,"member_id":1,"id":1885664194}
+
+> DELETE http://127.0.0.1:8086/loans/1885664194
+< HTTP 204 No content
+
+> GET http://127.0.0.1:8086/loans/1885664194
+< HTTP 404 Not found
+< {"error":"loan not found"}

@@ -1,0 +1,21 @@
+PowerShell 5.1.26100.9818
+
+PS hw6> $api = 'http://127.0.0.1:8086'
+PS hw6> $status = '\nHTTP %{http_code}\n'
+
+PS hw6> '{"id":69004}' | curl.exe -sS -w $status -H 'Content-Type: application/json' --data-binary '@-' "$api/members"
+{"error":"name is required and must fit in 100 bytes"}
+HTTP 400
+
+PS hw6> '{"id":69003,"member_id":1,"tool_id":101,"days":8}' | curl.exe -sS -w $status -H 'Content-Type: application/json' --data-binary '@-' "$api/loans"
+{"error":"days exceeds tool loan_days"}
+HTTP 400
+
+PS hw6> curl.exe -sS -w $status "$api/loans/69003"
+{"error":"loan not found"}
+HTTP 404
+
+PS hw6> '{"id":1}' | curl.exe -sS -w $status -H 'Content-Type: application/json' --data-binary '@-' "$api/members"
+{"error":"id already exists"}
+HTTP 409
+

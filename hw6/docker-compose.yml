@@ -1,0 +1,39 @@
+name: nosql-hw6
+
+services:
+  part1:
+    image: tarantool/tarantool:2.11.5
+    working_dir: /var/lib/tarantool
+    command: ["tarantool", "/opt/lab/part1/server.lua"]
+    environment:
+      TARANTOOL_USER: ${TARANTOOL_USER:-workshop_client}
+      TARANTOOL_PASSWORD: ${TARANTOOL_PASSWORD:-workshop_demo}
+    ports:
+      - "127.0.0.1:3306:3301"
+    volumes:
+      - part1_data:/var/lib/tarantool
+      - ./part1:/opt/lab/part1:ro
+    healthcheck:
+      test: ["CMD", "tarantool", "/opt/lab/part1/client.lua", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  part2:
+    image: tarantool/tarantool:2.11.5
+    working_dir: /var/lib/tarantool
+    command: ["tarantool", "/opt/lab/part2/init.lua"]
+    ports:
+      - "127.0.0.1:8086:8080"
+    volumes:
+      - part2_data:/var/lib/tarantool
+      - ./part2:/opt/lab/part2:ro
+    healthcheck:
+      test: ["CMD", "tarantool", "-e", "assert(require('http.client').get('http://127.0.0.1:8080/health', {timeout = 1}).status == 200)"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  part1_data:
+  part2_data:

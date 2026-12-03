@@ -1,0 +1,37 @@
+> POST http://127.0.0.1:8086/members
+> {"id": 1368003230, "name": "Restart check"}
+< HTTP 201 Created
+< {"name":"Restart check","id":1368003230}
+
+> POST http://127.0.0.1:8086/loans
+> {"id": 1368003230, "member_id": 1368003230, "tool_id": 101, "days": 3}
+< HTTP 201 Created
+< {"tool_id":101,"days":3,"member_id":1368003230,"id":1368003230}
+
+Before restart: members (memtx) and loans (vinyl)
+
+> GET http://127.0.0.1:8086/members/1368003230
+< HTTP 200 Ok
+< {"name":"Restart check","id":1368003230}
+
+> GET http://127.0.0.1:8086/loans/1368003230
+< HTTP 200 Ok
+< {"tool_id":101,"days":3,"member_id":1368003230,"id":1368003230}
+
+$ docker compose --ansi never restart part2
+Container nosql-hw6-part2-1  Restarting
+ Container nosql-hw6-part2-1  Started
+
+After restart: members (memtx) and loans (vinyl)
+
+> GET http://127.0.0.1:8086/members/1368003230
+< HTTP 200 Ok
+< {"name":"Restart check","id":1368003230}
+
+> GET http://127.0.0.1:8086/loans/1368003230
+< HTTP 200 Ok
+< {"tool_id":101,"days":3,"member_id":1368003230,"id":1368003230}
+
+Verified: both newly written records are identical after restart.
+
+Verified: seeded tool 101, seeded loan 1001 and space counts are unchanged.

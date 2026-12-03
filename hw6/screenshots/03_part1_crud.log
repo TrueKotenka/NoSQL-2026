@@ -1,0 +1,8 @@
+$ docker compose --ansi never exec -T part1 tarantool /opt/lab/part1/client.lua demo
+SEED members inserted=0 existing=5
+SEED tools inserted=0 existing=5
+CRUD members:insert => [1796304050590000,"Demo member"]
+CRUD members.index.primary:get => [1796304050590000,"Demo member"]
+CRUD members:update => [1796304050590000,"Updated demo member"]
+CRUD members:delete => [1796304050590000,"Updated demo member"]
+CRUD members.index.primary:get after delete => null

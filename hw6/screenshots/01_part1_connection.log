@@ -1,0 +1,6 @@
+$ docker compose --ansi never ps part1
+NAME                IMAGE                        COMMAND                  SERVICE   CREATED             STATUS                        PORTS
+nosql-hw6-part1-1   tarantool/tarantool:2.11.5   "docker-entrypoint.s…"   part1     About an hour ago   Up About a minute (healthy)   127.0.0.1:3306->3301/tcp
+
+$ docker compose --ansi never exec -T part1 tarantool /opt/lab/part1/client.lua demo
+IPROTO connected to 127.0.0.1:3301 as workshop_client, PING OK

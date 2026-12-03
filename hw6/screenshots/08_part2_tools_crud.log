@@ -1,0 +1,24 @@
+> POST http://127.0.0.1:8086/tools
+> {"id": 1295133070, "name": "Demo tool", "category": "demo", "loan_days": 5}
+< HTTP 201 Created
+< {"category":"demo","loan_days":5,"name":"Demo tool","id":1295133070}
+
+> GET http://127.0.0.1:8086/tools/1295133070
+< HTTP 200 Ok
+< {"category":"demo","loan_days":5,"name":"Demo tool","id":1295133070}
+
+> PUT http://127.0.0.1:8086/tools/1295133070
+> {"name": "Updated tool", "category": "demo", "loan_days": 9}
+< HTTP 200 Ok
+< {"category":"demo","loan_days":9,"name":"Updated tool","id":1295133070}
+
+> GET http://127.0.0.1:8086/tools/1295133070
+< HTTP 200 Ok
+< {"category":"demo","loan_days":9,"name":"Updated tool","id":1295133070}
+
+> DELETE http://127.0.0.1:8086/tools/1295133070
+< HTTP 204 No content
+
+> GET http://127.0.0.1:8086/tools/1295133070
+< HTTP 404 Not found
+< {"error":"tool not found"}
